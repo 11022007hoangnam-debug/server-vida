@@ -1,0 +1,5 @@
+# Bỏ qua thư mục chứa các thư viện đã cài đặt
+node_modules
+
+# Bỏ qua file chứa mật khẩu và thông tin nhạy cảm
+.env

@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vida - Registo de Transação</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(20px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        .slide-up {
+            animation: slideUp 0.5s ease-out forwards;
+        }
+
+        .btn-3d {
+            transition: all 0.15s ease-out;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-3d:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-3d:active {
+            transform: translateY(1px);
+            box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+        }
+
+        .form-section-disabled {
+            opacity: 0.5;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+    </style>
+</head>
+
+<body class="flex items-center justify-center min-h-screen">
+    <div class="w-full max-w-3xl mx-auto p-6 md:p-8">
+
+        <div class="text-center mb-8 fade-in">
+             <img src="https://i.imgur.com/sJ1ncn5.png" alt="Vida Logo" class="mx-auto h-20 w-auto mb-4">
+            <h1 class="text-3xl font-bold text-gray-800">Painel de Funcionário</h1>
+            <p class="text-gray-500 mt-2">Plataforma de registo de transações financeiras para estudantes.</p>
+        </div>
+
+        <div class="bg-white rounded-lg shadow-lg overflow-hidden fade-in" style="animation-delay: 0.2s;">
+            <!-- SEÇÃO 1: PESQUISA -->
+            <div class="p-6 border-b border-gray-200">
+                <h2 class="text-xl font-semibold text-gray-700 mb-4">1. Pesquisa de Aluno</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-end">
+                    <div class="md:col-span-1">
+                        <label for="search-name" class="block text-sm font-medium text-gray-600">Nome do Aluno</label>
+                        <input type="text" id="search-name" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500">
+                    </div>
+                    <div class="md:col-span-1">
+                        <label for="search-bi" class="block text-sm font-medium text-gray-600">Nº de B.I</label>
+                        <input type="text" id="search-bi" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500">
+                    </div>
+                    <div class="md:col-span-1 flex space-x-2">
+                        <button id="search-btn" class="w-full bg-blue-600 text-white py-2 px-4 rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 btn-3d">Pesquisar</button>
+                        <button id="clear-btn" class="w-full bg-gray-500 text-white py-2 px-4 rounded-md hover:bg-gray-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-400 btn-3d">Limpar</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SEÇÃO 2: REGISTO DE TRANSAÇÃO -->
+            <div id="transaction-section" class="p-6 form-section-disabled">
+                <h2 class="text-xl font-semibold text-gray-700 mb-4">2. Registo de Transação</h2>
+                <div id="student-info" class="mb-6 p-4 bg-gray-50 rounded-lg border border-gray-200 hidden">
+                    <!-- Informações do aluno serão injetadas aqui -->
+                </div>
+
+                <div id="transaction-form" class="space-y-4">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label for="service" class="block text-sm font-medium text-gray-600">Tipo de Serviço</label>
+                            <select id="service" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500">
+                                <option>Consultas</option>
+                                <option>Procedimentos</option>
+                                <option>Farmácia</option>
+                                <option>Outro</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="description" class="block text-sm font-medium text-gray-600">Descrição</label>
+                            <input type="text" id="description" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500">
+                        </div>
+                    </div>
+                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                         <div>
+                            <label for="attended-by" class="block text-sm font-medium text-gray-600">Atendido por</label>
+                            <input type="text" id="attended-by" placeholder="Nome do funcionário" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500">
+                        </div>
+                        <div>
+                            <label for="department" class="block text-sm font-medium text-gray-600">Departamento</label>
+                            <select id="department" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500">
+                                <option value="Centro Médico">Centro Médico</option>
+                                <option value="Farmácia">Farmácia</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div>
+                        <label for="amount" class="block text-sm font-medium text-gray-600">Valor (AOA)</label>
+                        <input type="number" id="amount" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500">
+                    </div>
+                    <div id="balance-feedback" class="p-4 bg-blue-50 rounded-lg text-center hidden">
+                        <p class="text-sm text-gray-500">Saldo Restante Após Transação</p>
+                        <p id="new-balance" class="text-2xl font-bold text-blue-600">0,00 AOA</p>
+                    </div>
+                    <button id="save-btn" class="w-full bg-green-600 text-white py-3 px-4 rounded-md hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500 btn-3d disabled:opacity-50 disabled:cursor-not-allowed" disabled>Salvar Registo</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- MODAL DE NOTIFICAÇÃO -->
+        <div id="notification-modal" class="fixed inset-0 bg-gray-600 bg-opacity-50 overflow-y-auto h-full w-full flex items-center justify-center hidden">
+            <div class="relative mx-auto p-5 border w-full max-w-md shadow-lg rounded-md bg-white">
+                <div class="mt-3 text-center">
+                    <div id="modal-icon" class="mx-auto flex items-center justify-center h-12 w-12 rounded-full bg-red-100">
+                         <!-- Icon SVG will be here -->
+                    </div>
+                    <h3 id="modal-title" class="text-lg leading-6 font-medium text-gray-900">Título</h3>
+                    <div class="mt-2 px-7 py-3">
+                        <p id="modal-message" class="text-sm text-gray-500">Mensagem.</p>
+                    </div>
+                    <div class="items-center px-4 py-3">
+                        <button id="modal-close-btn" class="px-4 py-2 bg-blue-500 text-white text-base font-medium rounded-md w-full shadow-sm hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-300">
+                            Fechar
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        const SERVER_URL = 'http://localhost:5000'; // Endereço do seu server
+        
+        // Elementos da UI
+        const searchNameInput = document.getElementById('search-name');
+        const searchBiInput = document.getElementById('search-bi');
+        const searchBtn = document.getElementById('search-btn');
+        const clearBtn = document.getElementById('clear-btn');
+        const transactionSection = document.getElementById('transaction-section');
+        const studentInfoDiv = document.getElementById('student-info');
+        const saveBtn = document.getElementById('save-btn');
+        const amountInput = document.getElementById('amount');
+        const balanceFeedbackDiv = document.getElementById('balance-feedback');
+        const newBalanceP = document.getElementById('new-balance');
+        
+        // Elementos do Formulário de Transação
+        const serviceSelect = document.getElementById('service');
+        const descriptionInput = document.getElementById('description');
+        const attendedByInput = document.getElementById('attended-by');
+        const departmentSelect = document.getElementById('department');
+
+        // Elementos do Modal
+        const modal = document.getElementById('notification-modal');
+        const modalIcon = document.getElementById('modal-icon');
+        const modalTitle = document.getElementById('modal-title');
+        const modalMessage = document.getElementById('modal-message');
+        const modalCloseBtn = document.getElementById('modal-close-btn');
+
+        let currentStudent = null; // Armazena os dados do aluno encontrado
+
+        // --- Funções do Modal ---
+        function showModal(type, title, message) {
+            const icons = {
+                error: `<svg class="h-6 w-6 text-red-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>`,
+                success: `<svg class="h-6 w-6 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>`,
+                info: `<svg class="h-6 w-6 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>`
+            };
+            const iconColors = {
+                error: 'bg-red-100',
+                success: 'bg-green-100',
+                info: 'bg-blue-100'
+            };
+            
+            modalIcon.innerHTML = icons[type] || icons.info;
+            modalIcon.className = `mx-auto flex items-center justify-center h-12 w-12 rounded-full ${iconColors[type] || iconColors.info}`;
+            modalTitle.textContent = title;
+            modalMessage.innerHTML = message; // Use innerHTML to allow for links
+            modal.classList.remove('hidden');
+        }
+
+        modalCloseBtn.addEventListener('click', () => modal.classList.add('hidden'));
+
+        // --- Funções Principais ---
+
+        function formatCurrency(value) {
+            return new Intl.NumberFormat('pt-AO', { style: 'currency', currency: 'AOA' }).format(value);
+        }
+
+        function resetUI() {
+            searchNameInput.value = '';
+            searchBiInput.value = '';
+            descriptionInput.value = '';
+            amountInput.value = '';
+            attendedByInput.value = '';
+            serviceSelect.selectedIndex = 0;
+            departmentSelect.selectedIndex = 0;
+
+            transactionSection.classList.add('form-section-disabled');
+            transactionSection.classList.remove('slide-up');
+            studentInfoDiv.classList.add('hidden');
+            balanceFeedbackDiv.classList.add('hidden');
+            saveBtn.disabled = true;
+            currentStudent = null;
+        }
+
+        function updateBalance() {
+            if (!currentStudent) return;
+
+            const amount = parseFloat(amountInput.value) || 0;
+            const remainingBalance = currentStudent.balance - amount;
+
+            newBalanceP.textContent = formatCurrency(remainingBalance);
+            balanceFeedbackDiv.classList.remove('hidden');
+
+            if (remainingBalance < 0) {
+                newBalanceP.classList.remove('text-blue-600');
+                newBalanceP.classList.add('text-red-600');
+                saveBtn.disabled = true;
+                showModal('error', 'Saldo Insuficiente', 'O saldo do aluno não é suficiente para esta transação. <br>Por favor, contacte a linha de apoio: <strong>+244 975 666 888</strong>');
+            } else {
+                newBalanceP.classList.remove('text-red-600');
+                newBalanceP.classList.add('text-blue-600');
+                saveBtn.disabled = false;
+            }
+        }
+        
+        async function handleSearch() {
+            const fullName = searchNameInput.value.trim();
+            const biNumber = searchBiInput.value.trim();
+
+            if (!fullName || !biNumber) {
+                showModal('error', 'Campos Vazios', 'Por favor, preencha o Nome e o Nº de B.I para pesquisar.');
+                return;
+            }
+            
+            try {
+                const response = await fetch(`${SERVER_URL}/api/students/search`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ fullName, biNumber })
+                });
+
+                if (!response.ok) {
+                     if (response.status === 404) {
+                        showModal('info', 'Aluno não encontrado', 'O registo deste aluno não foi encontrado no sistema. <br>Por favor, contacte a linha de apoio: <strong>+244 975 666 888</strong>');
+                     } else {
+                        throw new Error(`Erro do servidor: ${response.statusText}`);
+                     }
+                     return;
+                }
+                
+                const studentData = await response.json();
+                currentStudent = studentData;
+                
+                // NÂNG CẤP HIỂN THỊ: Hiển thị đầy đủ thông tin
+                studentInfoDiv.innerHTML = `
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-3">
+                        <div class="md:col-span-2">
+                            <p class="text-sm text-gray-500">Aluno Encontrado</p>
+                            <p class="text-xl font-semibold text-gray-800">${studentData.fullName}</p>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-500">Nº de B.I</p>
+                            <p class="font-mono text-gray-700">${studentData.biNumber}</p>
+                        </div>
+                         <div>
+                            <p class="text-sm text-gray-500">Telefone</p>
+                            <p class="font-mono text-gray-700">${studentData.phone}</p>
+                        </div>
+                        <div class="md:col-span-2">
+                            <p class="text-sm text-gray-500">Escola</p>
+                            <p class="text-gray-700">${studentData.school}</p>
+                        </div>
+                        <div class="md:col-span-2 mt-2 pt-2 border-t">
+                             <p class="text-sm text-gray-500">Saldo Atual</p>
+                             <p class="text-3xl font-bold text-green-600">${formatCurrency(studentData.balance)}</p>
+                        </div>
+                    </div>
+                `;
+                studentInfoDiv.classList.remove('hidden');
+                transactionSection.classList.remove('form-section-disabled');
+                transactionSection.classList.add('slide-up');
+                saveBtn.disabled = false;
+                
+            } catch (error) {
+                 console.error("Lỗi khi tìm kiếm:", error);
+                 showModal('error', 'Falha na Conexão', 'Não foi possível conectar ao servidor. Por favor, verifique se o programa `server.js` está em execução e tente novamente.');
+            }
+        }
+
+        async function handleSave() {
+            if (!currentStudent) return;
+            
+            const transactionData = {
+                studentId: currentStudent._id,
+                service: serviceSelect.value,
+                description: descriptionInput.value.trim(),
+                amount: parseFloat(amountInput.value) || 0,
+                attendedBy: attendedByInput.value.trim(),
+                department: departmentSelect.value
+            };
+
+            if (!transactionData.attendedBy) {
+                showModal('error', 'Campo Obrigatório', 'Por favor, preencha o campo "Atendido por".');
+                return;
+            }
+            if (transactionData.amount <= 0) {
+                showModal('error', 'Valor Inválido', 'O valor da transação deve ser maior que zero.');
+                return;
+            }
+
+            saveBtn.disabled = true;
+            saveBtn.textContent = 'A guardar...';
+
+            try {
+                const response = await fetch(`${SERVER_URL}/api/transactions`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(transactionData)
+                });
+                
+                if (!response.ok) {
+                    const errorData = await response.json();
+                    throw new Error(errorData.message || 'Falha ao guardar a transação.');
+                }
+
+                showModal('success', 'Sucesso!', 'Transação registada com sucesso.');
+                resetUI();
+
+            } catch (error) {
+                console.error('Erro ao salvar:', error);
+                showModal('error', 'Erro ao Salvar', error.message);
+            } finally {
+                 saveBtn.disabled = false;
+                 saveBtn.textContent = 'Salvar Registo';
+            }
+        }
+
+        // Event Listeners
+        searchBtn.addEventListener('click', handleSearch);
+        clearBtn.addEventListener('click', resetUI);
+        amountInput.addEventListener('input', updateBalance);
+        saveBtn.addEventListener('click', handleSave);
+
+    </script>
+</body>
+</html>
