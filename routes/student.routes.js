@@ -81,10 +81,7 @@ router.delete('/:studentId', async (req, res) => {
         const { studentId } = req.params;
         const io = req.io;
 
-        // Xóa tất cả giao dịch liên quan trước
         await Transaction.deleteMany({ student: studentId });
-        
-        // Sau đó xóa học sinh
         const deletedStudent = await Student.findByIdAndDelete(studentId);
         if (!deletedStudent) {
             return res.status(404).json({ message: 'Không tìm thấy học sinh để xóa.' });
