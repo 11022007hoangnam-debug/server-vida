@@ -25,7 +25,7 @@ const transactionSchema = new mongoose.Schema({
     department: {
         type: String,
         required: true,
-        enum: ['Centro Médico', 'Pharmacia']
+        enum: ['Centro Médico', 'Farmácia']
     }
 }, {
     timestamps: true

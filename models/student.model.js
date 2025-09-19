@@ -9,8 +9,11 @@ const studentSchema = new mongoose.Schema({
     biNumber: {
         type: String,
         required: true,
-        unique: true,
         trim: true
+    },
+    dateOfBirth: {
+        type: Date
+        // Dòng "required: true" đã được gỡ bỏ ở đây
     },
     phone: {
         type: String,

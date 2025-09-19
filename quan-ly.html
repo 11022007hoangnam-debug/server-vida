@@ -11,7 +11,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         body { font-family: 'Inter', sans-serif; background-color: #f3f4f6; }
-        .tab-active { border-bottom-color: #3b82f6; color: #3b82f6; font-weight: 600; }
+        .tab-active { border-bottom-color: #22c55e; color: #22c55e; font-weight: 600; }
         .main-content { display: none; }
         .main-content.active { display: block; }
         .toast {
@@ -21,65 +21,78 @@
         }
         .toast.show { visibility: visible; opacity: 1; bottom: 30px; }
         .modal { transition: opacity 0.25s ease; }
+        .table-professional {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .table-professional th, .table-professional td {
+            padding: 0.75rem 1rem;
+            word-wrap: break-word;
+            white-space: normal;
+        }
+        @media (max-width: 768px) {
+            .table-professional th, .table-professional td {
+                font-size: 0.875rem;
+                padding: 0.5rem;
+            }
+        }
     </style>
 </head>
 <body class="p-4 sm:p-6 lg:p-8">
 
     <div class="max-w-7xl mx-auto bg-white rounded-xl shadow-lg overflow-hidden">
-        <!-- Header -->
         <header class="flex justify-between items-center p-4 sm:p-6 border-b border-gray-200">
              <div class="flex items-center">
-                <img src="https://i.imgur.com/sJ1ncn5.png" alt="Logo Vida" class="h-12 w-12 mr-4">
-                <div>
-                    <h1 class="text-xl sm:text-2xl font-bold text-gray-800">Painel de Gestão "Vida"</h1>
-                    <p class="text-sm text-gray-500">Visão geral e relatórios do sistema</p>
-                </div>
+                 <img src="https://i.imgur.com/sJ1ncn5.png" alt="Logo Vida" class="h-12 w-12 mr-4">
+                 <div>
+                     <h1 class="text-xl sm:text-2xl font-bold text-gray-800">Painel de Gestão "Vida"</h1>
+                     <p class="text-sm text-gray-500">Visão geral e relatórios do sistema</p>
+                 </div>
             </div>
         </header>
-
-        <!-- Navigation Tabs (Thứ tự mới) -->
-        <nav class="flex border-b border-gray-200 bg-gray-50">
-            <button data-tab="escolas" class="tab-button tab-active py-3 px-6 text-sm font-medium text-gray-500 border-b-2 border-transparent hover:bg-gray-100 focus:outline-none">
-                Escolas
-            </button>
-            <button data-tab="gestao" class="tab-button py-3 px-6 text-sm font-medium text-gray-500 border-b-2 border-transparent hover:bg-gray-100 focus:outline-none">
-                Gestão de Alunos
-            </button>
-            <button data-tab="lista" class="tab-button py-3 px-6 text-sm font-medium text-gray-500 border-b-2 border-transparent hover:bg-gray-100 focus:outline-none">
-                Lista de Alunos
-            </button>
-            <button data-tab="relatorios" class="tab-button py-3 px-6 text-sm font-medium text-gray-500 border-b-2 border-transparent hover:bg-gray-100 focus:outline-none">
-                Relatórios
-            </button>
+        
+        <nav class="flex border-b border-gray-200 bg-gray-50 overflow-x-auto">
+            <button data-tab="lucro" class="tab-button tab-active py-3 px-6 text-sm font-medium text-gray-500 border-b-2 border-transparent hover:bg-gray-100 focus:outline-none whitespace-nowrap">Relatório de Lucro</button>
+            <button data-tab="escolas" class="tab-button py-3 px-6 text-sm font-medium text-gray-500 border-b-2 border-transparent hover:bg-gray-100 focus:outline-none whitespace-nowrap">Escolas</button>
+            <button data-tab="gestao" class="tab-button py-3 px-6 text-sm font-medium text-gray-500 border-b-2 border-transparent hover:bg-gray-100 focus:outline-none whitespace-nowrap">Gestão de Pacientes</button>
+            <button data-tab="lista" class="tab-button py-3 px-6 text-sm font-medium text-gray-500 border-b-2 border-transparent hover:bg-gray-100 focus:outline-none whitespace-nowrap">Lista de Pacientes</button>
+            <button data-tab="relatorios" class="tab-button py-3 px-6 text-sm font-medium text-gray-500 border-b-2 border-transparent hover:bg-gray-100 focus:outline-none whitespace-nowrap">Relatórios de Pacientes</button>
         </nav>
 
-        <main class="p-4 sm:p-6">
+        <main class="p-4 sm:p-6 min-h-[60vh]">
             <div id="loading-indicator" class="text-center p-10">
-                <svg class="animate-spin h-8 w-8 text-blue-500 mx-auto" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
+                <svg class="animate-spin h-8 w-8 text-green-500 mx-auto" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
                 <p class="mt-2 text-gray-600">A carregar dados do servidor...</p>
             </div>
             <div id="error-message" class="hidden bg-red-100 border-l-4 border-red-500 text-red-700 p-4 rounded-md" role="alert">
                  <p class="font-bold">Erro de Conexão</p>
-                 <p id="error-text">Không thể tải dữ liệu. Vui lòng kiểm tra xem máy chủ `server.js` có đang chạy không và thử lại.</p>
+                 <p id="error-text"></p>
             </div>
+            <div id="lucro" class="main-content"></div>
             <div id="lista" class="main-content"></div>
             <div id="relatorios" class="main-content"></div>
             <div id="gestao" class="main-content"></div>
             <div id="escolas" class="main-content"></div>
         </main>
+        
+        <footer class="text-center p-4 bg-gray-50 border-t text-xs text-gray-500">
+            © 2035 Direitos autorais da Pharmavida. Orgulhosamente criado por Hoàng Nam.
+        </footer>
     </div>
 
-    <!-- Toast & Modals -->
     <div id="toast" class="toast"></div>
     <div id="student-modal" class="modal fixed inset-0 bg-gray-600 bg-opacity-50 overflow-y-auto h-full w-full hidden z-50"></div>
     <div id="delete-modal" class="modal fixed inset-0 bg-gray-600 bg-opacity-50 overflow-y-auto h-full w-full hidden z-50"></div>
 
     <script>
         document.addEventListener('DOMContentLoaded', () => {
-            const serverUrl = 'https://server-vida.onrender.com';
+            const serverUrl = 'http://localhost:5000';
+            const INITIAL_CREDIT = 307692;
             let allStudents = [];
             let schools = [];
             let selectedStudentForReport = null;
+            let currentProfitReportData = [];
+            let filterState = {};
 
             const loadingIndicator = document.getElementById('loading-indicator');
             const errorMessage = document.getElementById('error-message');
@@ -97,28 +110,8 @@
                 fetchStudents();
             });
             
-            // (MỚI) Natural Sort Function
-            const naturalSort = (a, b) => {
-                const re = /(\d+)/g;
-                const aParts = a.fullName.split(re);
-                const bParts = b.fullName.split(re);
-                for (let i = 0; i < Math.min(aParts.length, bParts.length); i++) {
-                    const aPart = aParts[i];
-                    const bPart = bParts[i];
-                    if (i % 2 === 1) { // It's a number part
-                        const aNum = parseInt(aPart, 10);
-                        const bNum = parseInt(bPart, 10);
-                        if (aNum !== bNum) {
-                            return aNum - bNum;
-                        }
-                    } else { // It's a string part
-                        if (aPart.localeCompare(bPart) !== 0) {
-                            return aPart.localeCompare(bPart);
-                        }
-                    }
-                }
-                return a.fullName.length - b.fullName.length;
-            };
+            const naturalSort = (a, b) => a.fullName.localeCompare(b.fullName, undefined, { numeric: true, sensitivity: 'base' });
+            const formatCurrency = (value) => new Intl.NumberFormat('pt-AO', { style: 'currency', currency: 'AOA' }).format(value || 0);
 
             const fetchStudents = async () => {
                 loadingIndicator.style.display = 'block';
@@ -127,64 +120,284 @@
                     const response = await fetch(`${serverUrl}/api/students`);
                     if (!response.ok) throw new Error('Falha na rede ou o servidor não respondeu.');
                     allStudents = await response.json();
-                    allStudents.sort(naturalSort); // Áp dụng sắp xếp
-                    const uniqueSchools = [...new Set(allStudents.map(s => s.school))].sort();
-                    schools = uniqueSchools;
+                    allStudents.sort(naturalSort);
+                    schools = [...new Set(allStudents.map(s => s.school))].sort();
                     renderCurrentTab();
                 } catch (error) {
-                    errorText.textContent = `Erro ao carregar dados: ${error.message}`;
+                    errorText.textContent = `Erro ao carregar dados: ${error.message}. O servidor pode estar a iniciar (isto pode demorar até 60s).`;
                     errorMessage.classList.remove('hidden');
                 } finally {
                     loadingIndicator.style.display = 'none';
                 }
             };
+            
+            async function generatePDF(data, type) {
+                if (!selectedStudentForReport && type === 'relatorio_individual') return;
+                const { jsPDF } = window.jspdf;
+                const doc = new jsPDF();
+                
+                if (type === 'relatorio_individual') {
+                    doc.setFontSize(20);
+                    doc.text(`Relatório de Transações`, 105, 20, { align: 'center' });
+                    doc.setFontSize(12);
+                    doc.text(`Paciente: ${selectedStudentForReport.fullName}`, 14, 40);
+                    doc.text(`B.I: ${selectedStudentForReport.biNumber}`, 14, 46);
+                    const tableColumn = ["Data", "Serviço", "Departamento", "Valor", "Saldo Restante"];
+                    const tableRows = data.map(tx => [ new Date(tx.createdAt).toLocaleString('pt-AO'), tx.service, tx.department || 'N/A', `-${formatCurrency(tx.amount)}`, `${formatCurrency(tx.newBalance)}` ]);
+                    doc.autoTable({ head: [tableColumn], body: tableRows, startY: 55 });
+                    doc.save(`relatorio_${selectedStudentForReport.fullName.replace(/\s/g, '_')}.pdf`);
+                } else if (type === 'lista_escola') {
+                    const schoolName = document.getElementById('filter-school-escolas').value;
+                    doc.setFontSize(20);
+                    doc.text(`Lista de Pacientes - ${schoolName}`, 105, 20, { align: 'center' });
+                    const tableColumn = ["Nome Completo", "Nº de B.I", "Telefone", "Saldo (AOA)"];
+                    const tableRows = data.map(s => [s.fullName, s.biNumber, s.phone, formatCurrency(s.balance)]);
+                    doc.autoTable({ head: [tableColumn], body: tableRows, startY: 30 });
+                    doc.save(`lista_pacientes_${schoolName.replace(/\s/g, '_')}.pdf`);
+                }
+            }
+
+            async function generateSchoolListPDF() {
+                const schoolName = document.getElementById('filter-school-escolas').value;
+                if (!schoolName) return showToast('Por favor, selecione uma escola primeiro.', true);
+                const studentsOfSchool = allStudents.filter(s => s.school === schoolName);
+                generatePDF(studentsOfSchool, 'lista_escola');
+            }
+
+            async function generateSchoolReportPDF() {
+                const schoolName = document.getElementById('filter-school-relatorios').value;
+                if (!schoolName) {
+                    return showToast('Por favor, selecione uma escola para gerar o relatório.', true);
+                }
+                const studentsInSchool = allStudents.filter(s => s.school === schoolName);
+                if (studentsInSchool.length === 0) {
+                    return showToast('Não há pacientes nesta escola para gerar um relatório.', true);
+                }
+                const studentCount = studentsInSchool.length;
+                const totalInitialCredit = studentCount * INITIAL_CREDIT;
+                const totalRemainingBalance = studentsInSchool.reduce((sum, student) => sum + student.balance, 0);
+                const totalUsed = totalInitialCredit - totalRemainingBalance;
+                const { jsPDF } = window.jspdf;
+                const doc = new jsPDF();
+                doc.setFontSize(20);
+                doc.text(`Relatório Geral da Escola`, 105, 20, { align: 'center' });
+                doc.setFontSize(14);
+                doc.text(`Escola: ${schoolName}`, 14, 40);
+                doc.setFontSize(12);
+                doc.text(`Número Total de Pacientes: ${studentCount}`, 14, 50);
+                doc.text(`Valor Total do Crédito Inicial: ${formatCurrency(totalInitialCredit)}`, 14, 56);
+                doc.text(`Valor Total Gasto: ${formatCurrency(totalUsed)}`, 14, 62);
+                doc.text(`Valor Total Restante: ${formatCurrency(totalRemainingBalance)}`, 14, 68);
+                const tableColumn = ["Nome Completo", "Nº de B.I", "Valor Gasto", "Saldo Restante"];
+                const tableRows = studentsInSchool.map(s => {
+                    const spent = INITIAL_CREDIT - s.balance;
+                    return [s.fullName, s.biNumber, formatCurrency(spent > 0 ? spent : 0), formatCurrency(s.balance)];
+                });
+                doc.autoTable({ head: [tableColumn], body: tableRows, startY: 75 });
+                doc.save(`relatorio_geral_${schoolName.replace(/\s/g, '_')}.pdf`);
+            }
+
+            async function generateProfitPDF() {
+                const { jsPDF } = window.jspdf;
+                const doc = new jsPDF();
+                const startDate = document.getElementById('profitStartDate').value;
+                const endDate = document.getElementById('profitEndDate').value;
+                const totalProfit = currentProfitReportData.reduce((sum, tx) => sum + tx.amount, 0);
+
+                doc.setFontSize(20);
+                doc.text(`Relatório de Lucro`, 105, 20, { align: 'center' });
+                doc.setFontSize(12);
+                doc.text(`Período: ${new Date(startDate).toLocaleDateString('pt-PT')} - ${new Date(endDate).toLocaleDateString('pt-PT')}`, 14, 40);
+                doc.text(`Número de Transações: ${currentProfitReportData.length}`, 14, 46);
+                doc.setFont("helvetica", "bold");
+                doc.text(`Lucro Total: ${formatCurrency(totalProfit)}`, 14, 52);
+                doc.setFont("helvetica", "normal");
+                
+                const tableColumn = ["Data", "Serviço / Fatura", "Departamento", "Atendido por", "Valor"];
+                const tableRows = currentProfitReportData.map(tx => [ 
+                    new Date(tx.createdAt).toLocaleString('pt-AO'), 
+                    tx.service, 
+                    tx.department,
+                    tx.attendedBy,
+                    formatCurrency(tx.amount)
+                ]);
+
+                doc.autoTable({ head: [tableColumn], body: tableRows, startY: 65 });
+                doc.save(`relatorio_lucro_${startDate}_ate_${endDate}.pdf`);
+            }
 
             const renderCurrentTab = () => {
-                const activeTab = document.querySelector('.tab-active').dataset.tab;
+                const activeTabId = document.querySelector('.tab-active')?.dataset.tab;
+                if (!activeTabId) return;
                 contents.forEach(c => c.innerHTML = ''); 
-                switch (activeTab) {
+                switch (activeTabId) {
+                    case 'lucro': renderLucro(); break;
                     case 'lista': renderListaAlunos(); break;
                     case 'relatorios': renderRelatorios(); break;
                     case 'gestao': renderGestao(); break;
                     case 'escolas': renderEscolas(); break;
                 }
-                applyFilters(); 
+                if (activeTabId !== 'lucro') {
+                    applyFilters(activeTabId); 
+                }
             };
             
-            const createFiltersHTML = (idPrefix, showPrintButton = false) => {
-                let printButtonHTML = '';
-                if (showPrintButton) {
-                    printButtonHTML = `
+            const createFiltersHTML = (idPrefix, showPrintButton = false, showSchoolReportButton = false) => {
+                let printButtonHTML = showPrintButton ? `
                     <div class="mt-4">
-                         <button id="print-school-list-btn" class="w-full bg-green-500 hover:bg-green-600 text-white font-bold py-2 px-4 rounded-lg inline-flex items-center justify-center">
-                            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
-                            <span>Imprimir Lista da Escola</span>
+                         <button id="print-school-list-btn" class="w-full bg-green-500 hover:bg-green-600 text-white font-bold py-2 px-4 rounded-lg flex items-center justify-center">
+                             <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
+                             <span>Imprimir Lista</span>
+                         </button>
+                    </div>` : '';
+                let schoolReportButtonHTML = showSchoolReportButton ? `
+                     <div class="mt-4">
+                        <button id="print-school-report-btn" class="w-full bg-green-500 hover:bg-green-600 text-white font-bold py-2 px-4 rounded-lg flex items-center justify-center">
+                            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm0-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h6z"></path></svg>
+                            <span>Imprimir Relatório da Escola</span>
                         </button>
-                    </div>`;
-                }
+                    </div>` : '';
                 return `
                 <div class="p-4 bg-gray-50 rounded-lg border">
                     <div class="space-y-4">
                          <div>
-                            <label for="filter-school-${idPrefix}" class="block text-sm font-medium text-gray-700 mb-1">Filtrar por Escola</label>
-                            <select id="filter-school-${idPrefix}" class="w-full p-2 border border-gray-300 rounded-md shadow-sm">
-                                <option value="">Todas as Escolas</option>
-                                ${schools.map(s => `<option value="${s}">${s}</option>`).join('')}
-                            </select>
-                            ${printButtonHTML}
-                        </div>
-                        <div>
-                            <label for="filter-name-${idPrefix}" class="block text-sm font-medium text-gray-700 mb-1">Pesquisar por Nome</label>
-                            <input type="text" id="filter-name-${idPrefix}" placeholder="Digite parte do nome..." class="w-full p-2 border border-gray-300 rounded-md shadow-sm">
-                        </div>
-                        <div>
-                            <label for="filter-bi-${idPrefix}" class="block text-sm font-medium text-gray-700 mb-1">Pesquisar por Nº de B.I</label>
-                            <input type="text" id="filter-bi-${idPrefix}" placeholder="Digite o número do B.I..." class="w-full p-2 border border-gray-300 rounded-md shadow-sm">
-                        </div>
+                             <label for="filter-school-${idPrefix}" class="block text-sm font-medium text-gray-700 mb-1">Filtrar por Escola</label>
+                             <select id="filter-school-${idPrefix}" class="w-full p-2 border border-gray-300 rounded-md shadow-sm">
+                                 <option value="">Todas as Escolas</option>
+                                 ${schools.map(s => `<option value="${s}">${s}</option>`).join('')}
+                             </select>
+                             ${printButtonHTML}
+                         </div>
+                         <div>
+                             <label for="filter-name-${idPrefix}" class="block text-sm font-medium text-gray-700 mb-1">Pesquisar por Nome</label>
+                             <input type="text" id="filter-name-${idPrefix}" placeholder="Digite parte do nome..." class="w-full p-2 border border-gray-300 rounded-md shadow-sm">
+                         </div>
+                         <div>
+                             <label for="filter-bi-${idPrefix}" class="block text-sm font-medium text-gray-700 mb-1">Pesquisar por Nº de B.I</label>
+                             <input type="text" id="filter-bi-${idPrefix}" placeholder="Digite o número do B.I..." class="w-full p-2 border border-gray-300 rounded-md shadow-sm">
+                         </div>
+                         ${schoolReportButtonHTML}
                     </div>
                 </div>`;
             };
-            
+
+            function renderLucro() {
+                const container = document.getElementById('lucro');
+                const today = new Date().toISOString().split('T')[0];
+
+                container.innerHTML = `
+                    <h2 class="text-2xl font-bold text-gray-800 mb-4">Relatório de Lucro da Loja</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-5 gap-4 mb-6 p-4 bg-gray-50 rounded-lg border">
+                        <div>
+                            <label for="profitStartDate" class="block text-sm font-medium text-gray-700 mb-1">De:</label>
+                            <input type="date" id="profitStartDate" value="${today}" class="w-full p-2 border border-gray-300 rounded-md shadow-sm">
+                        </div>
+                        <div>
+                            <label for="profitEndDate" class="block text-sm font-medium text-gray-700 mb-1">Até:</label>
+                            <input type="date" id="profitEndDate" value="${today}" class="w-full p-2 border border-gray-300 rounded-md shadow-sm">
+                        </div>
+                        <div class="md:col-span-1">
+                            <label for="profitDepartment" class="block text-sm font-medium text-gray-700 mb-1">Departamento</label>
+                            <select id="profitDepartment" class="w-full p-2 border border-gray-300 rounded-md shadow-sm">
+                                <option value="">Todos</option>
+                                <option value="Centro Médico">Centro Médico</option>
+                                <option value="Farmácia">Farmácia</option>
+                            </select>
+                        </div>
+                        <div class="self-end">
+                            <button id="generate-profit-report-btn" class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-4 rounded-lg">Gerar Relatório</button>
+                        </div>
+                        <div class="self-end">
+                            <button id="print-profit-report-btn" class="w-full bg-gray-500 hover:bg-gray-600 text-white font-bold py-2 px-4 rounded-lg" disabled>Imprimir PDF</button>
+                        </div>
+                    </div>
+
+                    <div id="profit-summary" class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6"></div>
+                    <div id="profit-details" class="overflow-x-auto bg-white rounded-lg shadow">
+                         <table class="min-w-full divide-y divide-gray-200 table-professional">
+                            <thead class="bg-gray-50">
+                                <tr>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Data</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Fatura</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Departamento</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Atendido por</th>
+                                    <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase">Valor</th>
+                                </tr>
+                            </thead>
+                            <tbody id="profit-table-body" class="bg-white divide-y divide-gray-200"></tbody>
+                        </table>
+                    </div>
+                `;
+
+                document.getElementById('generate-profit-report-btn').addEventListener('click', fetchAndDisplayProfitReport);
+                document.getElementById('print-profit-report-btn').addEventListener('click', generateProfitPDF);
+                
+                fetchAndDisplayProfitReport();
+            }
+
+            async function fetchAndDisplayProfitReport() {
+                const startDate = document.getElementById('profitStartDate').value;
+                const endDate = document.getElementById('profitEndDate').value;
+                const department = document.getElementById('profitDepartment').value;
+                const summaryContainer = document.getElementById('profit-summary');
+                const tableBody = document.getElementById('profit-table-body');
+                const printBtn = document.getElementById('print-profit-report-btn');
+
+                if (!startDate || !endDate) {
+                    return showToast('Por favor, selecione um período de tempo.', true);
+                }
+
+                summaryContainer.innerHTML = `<div class="p-4 text-center">A calcular...</div>`;
+                tableBody.innerHTML = `<tr><td colspan="5" class="text-center py-10">A carregar transações...</td></tr>`;
+                printBtn.disabled = true;
+
+                try {
+                    const params = new URLSearchParams({ startDate, endDate });
+                    if (department) {
+                        params.append('department', department);
+                    }
+
+                    const response = await fetch(`${serverUrl}/api/transactions/report?${params.toString()}`);
+                    const transactions = await response.json();
+                    
+                    if (!response.ok) throw new Error(transactions.message);
+
+                    currentProfitReportData = transactions;
+
+                    const totalProfit = transactions.reduce((sum, tx) => sum + tx.amount, 0);
+                    const transactionCount = transactions.length;
+
+                    summaryContainer.innerHTML = `
+                        <div class="p-4 bg-green-50 rounded-lg border border-green-200">
+                            <p class="text-sm font-medium text-green-800">Lucro Total no Período</p>
+                            <p class="text-3xl font-bold text-green-700">${formatCurrency(totalProfit)}</p>
+                        </div>
+                        <div class="p-4 bg-blue-50 rounded-lg border border-blue-200">
+                            <p class="text-sm font-medium text-blue-800">Total de Transações</p>
+                            <p class="text-3xl font-bold text-blue-700">${transactionCount}</p>
+                        </div>
+                    `;
+
+                    if (transactionCount === 0) {
+                        tableBody.innerHTML = `<tr><td colspan="5" class="text-center py-10 text-gray-500">Nenhuma transação encontrada neste período.</td></tr>`;
+                    } else {
+                        tableBody.innerHTML = transactions.map(tx => `
+                            <tr>
+                                <td class="px-6 py-4">${new Date(tx.createdAt).toLocaleString('pt-AO')}</td>
+                                <td class="px-6 py-4">${tx.service}</td>
+                                <td class="px-6 py-4">${tx.department}</td>
+                                <td class="px-6 py-4">${tx.attendedBy}</td>
+                                <td class="px-6 py-4 text-right">${formatCurrency(tx.amount)}</td>
+                            </tr>
+                        `).join('');
+                        printBtn.disabled = false;
+                    }
+                } catch(error) {
+                    summaryContainer.innerHTML = `<p class="text-red-600">Erro: ${error.message}</p>`;
+                    tableBody.innerHTML = `<tr><td colspan="5" class="text-center py-10 text-red-500">Falha ao carregar dados.</td></tr>`;
+                }
+            }
+
             function renderListaAlunos() {
                 const container = document.getElementById('lista');
                 container.innerHTML = `
@@ -202,7 +415,7 @@
                             <input type="text" id="filter-bi-lista" placeholder="Digite o número do B.I..." class="w-full p-2 border border-gray-300 rounded-md shadow-sm">
                         </div>
                     </div>
-                    <div class="overflow-x-auto bg-white rounded-lg shadow"><table class="min-w-full divide-y divide-gray-200"><thead class="bg-gray-50"><tr><th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Nome Completo</th><th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Nº de B.I</th><th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Escola</th><th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Saldo (AOA)</th></tr></thead><tbody id="lista-table-body" class="bg-white divide-y divide-gray-200"></tbody></table></div><p id="lista-count" class="mt-4 text-sm text-gray-600"></p>`;
+                    <div class="overflow-x-auto bg-white rounded-lg shadow"><table class="min-w-full divide-y divide-gray-200 table-professional"><thead class="bg-gray-50"><tr><th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Nome Completo</th><th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Nº de B.I</th><th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Escola</th><th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Telefone</th><th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Saldo (AOA)</th></tr></thead><tbody id="lista-table-body" class="bg-white divide-y divide-gray-200"></tbody></table></div><p id="lista-count" class="mt-4 text-sm text-gray-600"></p>`;
                 addFilterListeners('lista');
             }
 
@@ -211,27 +424,34 @@
                 container.innerHTML = `
                     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
                         <div class="lg:col-span-1">
-                            ${createFiltersHTML('relatorios')}
+                            ${createFiltersHTML('relatorios', false, true)}
                             <hr class="my-6">
                             <div id="report-search-results" class="space-y-2 max-h-96 overflow-y-auto bg-gray-50 p-2 rounded-lg border"></div>
                         </div>
                         <div class="lg:col-span-2 bg-white p-6 rounded-lg shadow">
-                            <div id="report-placeholder" class="text-center text-gray-500 py-20"><svg class="mx-auto h-12 w-12 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg><h3 class="mt-2 text-sm font-medium text-gray-900">Nenhum Aluno Selecionado</h3><p class="mt-1 text-sm text-gray-500">Pesquise e selecione um aluno para ver o seu relatório.</p></div>
+                            <div id="report-placeholder" class="text-center text-gray-500 py-20"><svg class="mx-auto h-12 w-12 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg><h3 class="mt-2 text-sm font-medium text-gray-900">Nenhum Paciente Selecionado</h3><p class="mt-1 text-sm text-gray-500">Pesquise e selecione um paciente para ver o seu relatório.</p></div>
                             <div id="report-details" class="hidden"></div>
                         </div>
                     </div>`;
                 addFilterListeners('relatorios');
+                const schoolReportBtn = document.getElementById('print-school-report-btn');
+                if (schoolReportBtn) {
+                    schoolReportBtn.addEventListener('click', generateSchoolReportPDF);
+                }
             }
             
             function renderGestao() {
                 const container = document.getElementById('gestao');
                 container.innerHTML = `
                     <div class="flex justify-between items-center mb-6">
-                        <h2 class="text-xl font-bold text-gray-800">Gestão de Alunos</h2>
-                        <button id="create-student-btn" class="bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded-lg inline-flex items-center"><svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path></svg><span>Criar Novo Aluno</span></button>
+                        <div>
+                            <h2 class="text-xl font-bold text-gray-800">Gestão de Pacientes</h2>
+                            <p id="gestao-limit-msg" class="text-sm text-yellow-600 mt-1 hidden">Limite de 390 pacientes atingido.</p>
+                        </div>
+                        <button id="create-student-btn" class="bg-green-500 hover:bg-green-600 text-white font-bold py-2 px-4 rounded-lg flex items-center disabled:bg-gray-400 disabled:cursor-not-allowed"><svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path></svg><span>Criar Novo Paciente</span></button>
                     </div>
                     ${createFiltersHTML('gestao')}
-                    <div class="overflow-x-auto bg-white rounded-lg shadow"><table class="min-w-full divide-y divide-gray-200"><thead class="bg-gray-50"><tr><th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Nome</th><th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">B.I</th><th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Escola</th><th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Telefone</th><th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Saldo</th><th class="px-6 py-3 text-center text-xs font-medium text-gray-500 uppercase tracking-wider">Ações</th></tr></thead><tbody id="gestao-table-body"></tbody></table></div><p id="gestao-count" class="mt-4 text-sm text-gray-600"></p>`;
+                    <div class="overflow-x-auto bg-white rounded-lg shadow"><table class="min-w-full divide-y divide-gray-200 table-professional"><thead class="bg-gray-50"><tr><th class="w-1/4 px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Nome</th><th class="w-1/4 px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">B.I</th><th class="w-1/4 px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Escola</th><th class="w-1/4 px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Telefone</th><th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Saldo</th><th class="px-6 py-3 text-center text-xs font-medium text-gray-500 uppercase tracking-wider">Ações</th></tr></thead><tbody id="gestao-table-body"></tbody></table></div><p id="gestao-count" class="mt-4 text-sm text-gray-600"></p>`;
                 document.getElementById('create-student-btn').addEventListener('click', () => openStudentModal());
                 addFilterListeners('gestao');
             }
@@ -240,56 +460,78 @@
                 const container = document.getElementById('escolas');
                 container.innerHTML = `
                     ${createFiltersHTML('escolas', true)}
-                     <div class="overflow-x-auto bg-white rounded-lg shadow mt-6"><table class="min-w-full divide-y divide-gray-200"><thead class="bg-gray-50"><tr><th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Nome Completo</th><th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Nº de B.I</th><th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Escola</th><th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Saldo (AOA)</th></tr></thead><tbody id="escolas-table-body" class="bg-white divide-y divide-gray-200"></tbody></table></div><p id="escolas-count" class="mt-4 text-sm text-gray-600"></p>`;
+                     <div class="overflow-x-auto bg-white rounded-lg shadow mt-6"><table class="min-w-full divide-y divide-gray-200 table-professional"><thead class="bg-gray-50"><tr><th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Nome Completo</th><th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Nº de B.I</th><th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Escola</th><th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Saldo (AOA)</th></tr></thead><tbody id="escolas-table-body" class="bg-white divide-y divide-gray-200"></tbody></table></div><p id="escolas-count" class="mt-4 text-sm text-gray-600"></p>`;
                 addFilterListeners('escolas');
                 document.getElementById('print-school-list-btn').addEventListener('click', generateSchoolListPDF);
             }
 
             function addFilterListeners(idPrefix) {
-                document.getElementById(`filter-school-${idPrefix}`).addEventListener('input', applyFilters);
-                document.getElementById(`filter-name-${idPrefix}`).addEventListener('input', applyFilters);
-                document.getElementById(`filter-bi-${idPrefix}`).addEventListener('input', applyFilters);
+                const schoolInput = document.getElementById(`filter-school-${idPrefix}`);
+                const nameInput = document.getElementById(`filter-name-${idPrefix}`);
+                const biInput = document.getElementById(`filter-bi-${idPrefix}`);
+                if (filterState[idPrefix]) {
+                    schoolInput.value = filterState[idPrefix].school || '';
+                    nameInput.value = filterState[idPrefix].name || '';
+                    biInput.value = filterState[idPrefix].bi || '';
+                }
+                schoolInput.addEventListener('input', () => applyFilters(idPrefix));
+                nameInput.addEventListener('input', () => applyFilters(idPrefix));
+                biInput.addEventListener('input', () => applyFilters(idPrefix));
             }
 
-            function applyFilters() {
-                const activeTab = document.querySelector('.main-content.active').id;
-                const school = document.getElementById(`filter-school-${activeTab}`).value;
-                const name = document.getElementById(`filter-name-${activeTab}`).value.toLowerCase();
-                const bi = document.getElementById(`filter-bi-${activeTab}`).value;
+            function applyFilters(idPrefix) {
+                const activeTabId = document.querySelector('.main-content.active')?.id || idPrefix;
+                if (!activeTabId) return;
+
+                const school = document.getElementById(`filter-school-${activeTabId}`).value;
+                const name = document.getElementById(`filter-name-${activeTabId}`).value.toLowerCase();
+                const bi = document.getElementById(`filter-bi-${activeTabId}`).value;
+                
+                filterState[activeTabId] = { school, name, bi };
                 let filtered = allStudents.filter(s => (!school || s.school === school) && (s.fullName.toLowerCase().includes(name)) && (s.biNumber.includes(bi)));
 
-                if (activeTab === 'lista') {
+                if (activeTabId === 'lista') {
                     populateTable('lista-table-body', filtered, false);
-                    document.getElementById('lista-count').textContent = `Exibindo ${filtered.length} de ${allStudents.length} alunos.`;
-                } else if (activeTab === 'relatorios') {
+                } else if (activeTabId === 'relatorios') {
                     displayReportSearchResults(filtered);
-                } else if (activeTab === 'gestao') {
-                     populateTable('gestao-table-body', filtered, true);
-                     document.getElementById('gestao-count').textContent = `Exibindo ${filtered.length} de ${allStudents.length} alunos.`;
-                } else if (activeTab === 'escolas') {
+                } else if (activeTabId === 'gestao') {
+                    populateTable('gestao-table-body', filtered, true);
+                } else if (activeTabId === 'escolas') {
                     populateTable('escolas-table-body', filtered, false);
-                    document.getElementById('escolas-count').textContent = `Exibindo ${filtered.length} de ${allStudents.length} alunos.`;
+                }
+                
+                const countEl = document.getElementById(`${activeTabId}-count`);
+                if(countEl) {
+                    countEl.textContent = `Exibindo ${filtered.length} de ${allStudents.length} pacientes.`;
                 }
             }
             
             function populateTable(tbodyId, students, includeActions) {
                 const tbody = document.getElementById(tbodyId);
                 tbody.innerHTML = '';
+                const colspan = includeActions ? 6 : 5;
                 if (students.length === 0) {
-                    tbody.innerHTML = `<tr><td colspan="${includeActions ? 6 : 4}" class="text-center py-10 text-gray-500">Nenhum aluno encontrado.</td></tr>`;
+                    tbody.innerHTML = `<tr><td colspan="${colspan}" class="text-center py-10 text-gray-500">Nenhum paciente encontrado.</td></tr>`;
                     return;
                 }
                 students.forEach(s => {
                     const row = document.createElement('tr');
-                    let actionButtons = '';
+                    
+                    let cells = `
+                        <td class="px-6 py-4">${s.fullName}</td>
+                        <td class="px-6 py-4">${s.biNumber}</td>
+                        <td class="px-6 py-4">${s.school}</td>
+                        <td class="px-6 py-4">${s.phone}</td>
+                        <td class="px-6 py-4">${formatCurrency(s.balance)}</td>`;
+
                     if (includeActions) {
-                        actionButtons = `
-                        <td class="px-6 py-4 whitespace-nowrap text-center text-sm font-medium">
-                            <button data-id="${s._id}" class="edit-btn inline-flex items-center px-2.5 py-1.5 border border-transparent text-xs font-medium rounded shadow-sm text-white bg-indigo-600 hover:bg-indigo-700">Editar</button>
-                            <button data-id="${s._id}" data-name="${s.fullName}" class="delete-btn inline-flex items-center px-2.5 py-1.5 border border-transparent text-xs font-medium rounded shadow-sm text-white bg-red-600 hover:bg-red-700 ml-2">Eliminar</button>
-                        </td>`;
+                        cells += `
+                            <td class="px-6 py-4 text-center text-sm font-medium">
+                                <button data-id="${s._id}" class="edit-btn inline-flex items-center px-3 py-1.5 border border-transparent text-xs font-medium rounded shadow-sm text-white bg-green-600 hover:bg-green-700">Editar</button>
+                                <button data-id="${s._id}" data-name="${s.fullName}" class="delete-btn inline-flex items-center px-3 py-1.5 border border-transparent text-xs font-medium rounded shadow-sm text-white bg-red-600 hover:bg-red-700 ml-2">Eliminar</button>
+                            </td>`;
                     }
-                    row.innerHTML = `<td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">${s.fullName}</td><td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${s.biNumber}</td><td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${s.school}</td>${includeActions ? `<td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${s.phone}</td><td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${s.balance.toLocaleString('pt-AO', { style: 'currency', currency: 'AOA' })}</td>` : `<td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${s.balance.toLocaleString('pt-AO', { style: 'currency', currency: 'AOA' })}</td>`}${actionButtons}`;
+                    row.innerHTML = cells;
                     tbody.appendChild(row);
                 });
 
@@ -303,31 +545,37 @@
                 const container = document.getElementById('report-search-results');
                 container.innerHTML = '';
                 if (students.length === 0) {
-                    container.innerHTML = `<p class="text-center text-sm text-gray-500 p-4">Nenhum aluno encontrado.</p>`;
+                    container.innerHTML = `<p class="text-center text-sm text-gray-500 p-4">Nenhum paciente encontrado.</p>`;
                 } else {
                     students.forEach(student => {
                         const div = document.createElement('div');
-                        div.className = 'p-3 border rounded-md bg-white hover:bg-blue-50 cursor-pointer transition-colors';
+                        div.className = 'p-3 border rounded-md bg-white hover:bg-green-50 cursor-pointer transition-colors';
                         div.innerHTML = `<p class="font-semibold text-gray-800">${student.fullName}</p><p class="text-xs text-gray-500">${student.school}</p>`;
                         div.addEventListener('click', () => {
                             selectedStudentForReport = student;
                             fetchAndDisplayTransactions(student._id);
-                            container.querySelectorAll('div').forEach(el => el.classList.remove('ring-2', 'ring-blue-500'));
-                            div.classList.add('ring-2', 'ring-blue-500');
+                            container.querySelectorAll('div').forEach(el => el.classList.remove('ring-2', 'ring-green-500'));
+                            div.classList.add('ring-2', 'ring-green-500');
                         });
                         container.appendChild(div);
                     });
                 }
             }
             
-            async function fetchAndDisplayTransactions(studentId) {
+            async function fetchAndDisplayTransactions(studentId, startDate, endDate) {
                 document.getElementById('report-placeholder').classList.add('hidden');
                 const detailsContainer = document.getElementById('report-details');
                 detailsContainer.classList.remove('hidden');
-                detailsContainer.innerHTML = `<div class="text-center p-5"><svg class="animate-spin h-6 w-6 text-blue-500 mx-auto" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg><p class="mt-1 text-sm">A carregar...</p></div>`;
+                detailsContainer.innerHTML = `<div class="text-center p-5"><svg class="animate-spin h-6 w-6 text-green-500 mx-auto" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg><p class="mt-1 text-sm">A carregar...</p></div>`;
+
+                let url = `${serverUrl}/api/transactions/${studentId}`;
+                const params = new URLSearchParams();
+                if (startDate) params.append('startDate', startDate);
+                if (endDate) params.append('endDate', endDate);
+                if(startDate || endDate) url += `?${params.toString()}`;
 
                 try {
-                    const res = await fetch(`${serverUrl}/api/transactions/${studentId}`);
+                    const res = await fetch(url);
                     if (!res.ok) throw new Error('Falha ao carregar transações.');
                     const transactions = await res.json();
                     
@@ -337,73 +585,43 @@
                                 <h2 class="text-2xl font-bold text-gray-800">${selectedStudentForReport.fullName}</h2>
                                 <p class="text-sm text-gray-500">B.I: ${selectedStudentForReport.biNumber}</p>
                             </div>
-                            <button id="print-report-btn" class="bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded-lg">Imprimir</button>
+                            <button id="print-report-btn" class="bg-green-500 hover:bg-green-600 text-white font-bold py-2 px-4 rounded-lg">Imprimir</button>
                         </div>
-                        <div class="overflow-x-auto"><table class="min-w-full divide-y divide-gray-200"><thead class="bg-gray-50"><tr><th class="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">Serviço</th><th class="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">Data</th><th class="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">Atendido por</th><th class="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">Departamento</th><th class="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">Valor</th><th class="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">Saldo Restante</th></tr></thead><tbody id="report-transactions-table" class="bg-white divide-y"></tbody></table></div>`;
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4 p-4 border rounded-lg bg-gray-50">
+                            <div><label for="startDate" class="text-sm">De:</label><input type="date" id="startDate" value="${startDate || ''}" class="w-full p-1 border rounded"></div>
+                            <div><label for="endDate" class="text-sm">Até:</label><input type="date" id="endDate" value="${endDate || ''}" class="w-full p-1 border rounded"></div>
+                            <div class="self-end"><button id="filter-date-btn" class="w-full bg-gray-600 text-white py-2 px-4 rounded-md hover:bg-gray-700">Filtrar</button></div>
+                        </div>
+                        <div class="overflow-x-auto"><table class="min-w-full divide-y divide-gray-200"><thead class="bg-gray-50"><tr><th class="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">Serviço</th><th class="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">Data</th><th class="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">Departamento</th><th class="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">Valor</th><th class="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">Saldo Restante</th></tr></thead><tbody id="report-transactions-table" class="bg-white divide-y"></tbody></table></div>`;
                     
                     const tableBody = document.getElementById('report-transactions-table');
                     if (transactions.length === 0) {
-                        tableBody.innerHTML = `<tr><td colspan="6" class="text-center py-10 text-gray-500">Nenhuma transação registada.</td></tr>`;
+                        tableBody.innerHTML = `<tr><td colspan="5" class="text-center py-10 text-gray-500">Nenhuma transação encontrada para o período selecionado.</td></tr>`;
                     } else {
                         transactions.forEach(tx => {
                             const row = document.createElement('tr');
-                            row.innerHTML = `<td class="px-4 py-3 text-sm">${tx.service}</td><td class="px-4 py-3 text-sm">${new Date(tx.createdAt).toLocaleString('pt-AO')}</td><td class="px-4 py-3 text-sm">${tx.attendedBy}</td><td class="px-4 py-3 text-sm">${tx.department || 'N/A'}</td><td class="px-4 py-3 text-sm text-red-600">-${tx.amount.toLocaleString('pt-AO', { style: 'currency', currency: 'AOA' })}</td><td class="px-4 py-3 text-sm text-green-600">${tx.newBalance.toLocaleString('pt-AO', { style: 'currency', currency: 'AOA' })}</td>`;
+                            row.innerHTML = `<td class="px-4 py-3 text-sm">${tx.service}</td><td class="px-4 py-3 text-sm">${new Date(tx.createdAt).toLocaleString('pt-AO')}</td><td class="px-4 py-3 text-sm">${tx.department || 'N/A'}</td><td class="px-4 py-3 text-sm text-red-600">-${formatCurrency(tx.amount)}</td><td class="px-4 py-3 text-sm text-green-600">${formatCurrency(tx.newBalance)}</td>`;
                             tableBody.appendChild(row);
                         });
                     }
-                    document.getElementById('print-report-btn').addEventListener('click', () => generatePDF(transactions));
+                    document.getElementById('print-report-btn').addEventListener('click', () => generatePDF(transactions, 'relatorio_individual'));
+                    document.getElementById('filter-date-btn').addEventListener('click', () => {
+                        const start = document.getElementById('startDate').value;
+                        const end = document.getElementById('endDate').value;
+                        if (start && end) {
+                            fetchAndDisplayTransactions(studentId, start, end);
+                        }
+                    });
                 } catch (error) {
                     detailsContainer.innerHTML = `<p class="text-red-500 text-center">${error.message}</p>`;
                 }
             }
             
-            async function generatePDF(transactions) {
-                 if (!selectedStudentForReport) return;
-                const { jsPDF } = window.jspdf;
-                const doc = new jsPDF();
-                doc.setFontSize(20);
-                doc.text(`Relatório de Transações`, 105, 20, { align: 'center' });
-                doc.setFontSize(12);
-                doc.text(`Nome: ${selectedStudentForReport.fullName}`, 14, 40);
-                doc.text(`B.I: ${selectedStudentForReport.biNumber}`, 14, 46);
-                const tableColumn = ["Data", "Serviço", "Atendido por", "Departamento", "Valor", "Saldo Restante"];
-                const tableRows = [];
-                transactions.forEach(tx => {
-                    tableRows.push([
-                        new Date(tx.createdAt).toLocaleString('pt-AO'), tx.service, tx.attendedBy, tx.department || 'N/A',
-                        `-${tx.amount.toLocaleString('pt-AO')} AOA`, `${tx.newBalance.toLocaleString('pt-AO')} AOA`
-                    ]);
-                });
-                doc.autoTable({ head: [tableColumn], body: tableRows, startY: 55 });
-                doc.save(`relatorio_${selectedStudentForReport.fullName.replace(/\s/g, '_')}.pdf`);
-            }
-
-            async function generateSchoolListPDF() {
-                const schoolName = document.getElementById('filter-school-escolas').value;
-                if (!schoolName) {
-                    showToast('Por favor, selecione uma escola primeiro.', true);
-                    return;
-                }
-                const studentsOfSchool = allStudents.filter(s => s.school === schoolName);
-                const { jsPDF } = window.jspdf;
-                const doc = new jsPDF();
-                doc.setFontSize(20);
-                doc.text(`Lista de Alunos - ${schoolName}`, 105, 20, { align: 'center' });
-                const tableColumn = ["Nome Completo", "Nº de B.I", "Telefone", "Saldo (AOA)"];
-                const tableRows = [];
-                studentsOfSchool.forEach(s => {
-                    const studentData = [s.fullName, s.biNumber, s.phone, s.balance.toLocaleString('pt-AO', { style: 'currency', currency: 'AOA' })];
-                    tableRows.push(studentData);
-                });
-                doc.autoTable({ head: [tableColumn], body: tableRows, startY: 30 });
-                doc.save(`lista_alunos_${schoolName.replace(/\s/g, '_')}.pdf`);
-            }
-
-            function openStudentModal(student = null) {
+            async function openStudentModal(student = null) {
                 const isEdit = !!student;
                 studentModal.innerHTML = `
                 <div class="relative top-10 mx-auto p-5 border w-full max-w-md shadow-lg rounded-md bg-white">
-                    <h3 class="text-lg text-center font-medium text-gray-900">${isEdit ? 'Editar Aluno' : 'Criar Novo Aluno'}</h3>
+                    <h3 class="text-lg text-center font-medium text-gray-900">${isEdit ? 'Editar Paciente' : 'Criar Novo Paciente'}</h3>
                     <form id="student-form" class="text-left space-y-4 mt-4">
                         <input type="hidden" id="student-id" value="${isEdit ? student._id : ''}">
                         <div><label class="text-sm font-medium">Nome Completo</label><input type="text" id="fullName" value="${isEdit ? student.fullName : ''}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm" required></div>
@@ -414,19 +632,17 @@
                             <select id="school" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm" required>${schools.map(s => `<option value="${s}" ${isEdit && s === student.school ? 'selected' : ''}>${s}</option>`).join('')}<option value="new">-- Adicionar Nova Escola --</option></select>
                             <input type="text" id="new-school" placeholder="Nome da Nova Escola" class="hidden mt-2 block w-full rounded-md border-gray-300 shadow-sm">
                         </div>
-                        <div><label class="text-sm font-medium">Saldo (AOA)</label><input type="number" step="0.01" id="balance" value="${isEdit ? student.balance : '266666.67'}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm" required></div>
+                        <div><label class="text-sm font-medium">Saldo (AOA)</label><input type="number" step="0.01" id="balance" value="${isEdit ? student.balance : '307692'}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm" required></div>
                         <div class="pt-4 flex justify-end space-x-2">
                             <button type="button" id="cancel-modal-btn" class="px-4 py-2 bg-gray-200 text-gray-800 rounded-md hover:bg-gray-300">Cancelar</button>
-                            <button type="submit" class="px-4 py-2 bg-blue-500 text-white rounded-md hover:bg-blue-600">Salvar</button>
+                            <button type="submit" class="px-4 py-2 bg-green-500 text-white rounded-md hover:bg-green-600">Salvar</button>
                         </div>
                     </form>
                 </div>`;
                 studentModal.classList.remove('hidden');
-
                 const schoolSelect = document.getElementById('school');
                 const newSchoolInput = document.getElementById('new-school');
                 schoolSelect.addEventListener('change', () => newSchoolInput.classList.toggle('hidden', schoolSelect.value !== 'new'));
-                
                 document.getElementById('cancel-modal-btn').addEventListener('click', () => closeModal(studentModal));
                 document.getElementById('student-form').addEventListener('submit', handleFormSubmit);
             }
@@ -435,17 +651,14 @@
                 e.preventDefault();
                 const id = document.getElementById('student-id').value;
                 const isEdit = !!id;
-                
                 const schoolSelect = document.getElementById('school');
                 const newSchoolInput = document.getElementById('new-school');
                 let schoolValue = schoolSelect.value;
                 if (schoolValue === 'new' && newSchoolInput.value.trim() !== '') {
                     schoolValue = newSchoolInput.value.trim();
                 } else if (schoolValue === 'new') {
-                    showToast('Por favor, insira o nome da nova escola.', true);
-                    return;
+                    return showToast('Por favor, insira o nome da nova escola.', true);
                 }
-
                 const studentData = {
                     fullName: document.getElementById('fullName').value.trim(),
                     biNumber: document.getElementById('biNumber').value.trim(),
@@ -453,15 +666,11 @@
                     school: schoolValue,
                     balance: parseFloat(document.getElementById('balance').value),
                 };
-                
                 if (!studentData.fullName || !studentData.biNumber || !studentData.phone) {
-                    showToast('Todos os campos são obrigatórios.', true);
-                    return;
+                    return showToast('Todos os campos são obrigatórios.', true);
                 }
-                
                 const url = isEdit ? `${serverUrl}/api/students/${id}` : `${serverUrl}/api/students`;
                 const method = isEdit ? 'PUT' : 'POST';
-
                 try {
                     const response = await fetch(url, { method, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(studentData) });
                     const result = await response.json();
@@ -473,17 +682,17 @@
             }
 
             function openDeleteModal(id, name) {
-                 deleteModal.innerHTML = `<div class="relative top-20 mx-auto p-5 border w-full max-w-md shadow-lg rounded-md bg-white"><div class="mt-3 text-center"><div class="mx-auto flex items-center justify-center h-12 w-12 rounded-full bg-red-100"><svg class="h-6 w-6 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg></div><h3 class="text-lg font-medium text-gray-900 mt-2">Eliminar Aluno</h3><p class="text-sm text-gray-500 mt-2">Tem a certeza que quer eliminar o registo de <strong>${name}</strong>? Esta ação é irreversível.</p><div class="mt-4 flex justify-center space-x-2"><button id="cancel-delete-btn" class="px-4 py-2 bg-gray-200 text-gray-800 rounded-md">Cancelar</button><button id="confirm-delete-btn" class="px-4 py-2 bg-red-500 text-white rounded-md">Sim, Eliminar</button></div></div></div>`;
+                deleteModal.innerHTML = `<div class="relative top-20 mx-auto p-5 border w-full max-w-md shadow-lg rounded-md bg-white"><div class="mt-3 text-center"><div class="mx-auto flex items-center justify-center h-12 w-12 rounded-full bg-red-100"><svg class="h-6 w-6 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg></div><h3 class="text-lg font-medium text-gray-900 mt-2">Eliminar Paciente</h3><p class="text-sm text-gray-500 mt-2">Tem a certeza que quer eliminar o registo de <strong>${name}</strong>? Esta ação é irreversível.</p><div class="mt-4 flex justify-center space-x-2"><button id="cancel-delete-btn" class="px-4 py-2 bg-gray-200 text-gray-800 rounded-md">Cancelar</button><button id="confirm-delete-btn" class="px-4 py-2 bg-red-500 text-white rounded-md">Sim, Eliminar</button></div></div></div>`;
                 deleteModal.classList.remove('hidden');
                 document.getElementById('cancel-delete-btn').addEventListener('click', () => closeModal(deleteModal));
                 document.getElementById('confirm-delete-btn').addEventListener('click', async () => {
-                     try {
+                    try {
                         const response = await fetch(`${serverUrl}/api/students/${id}`, { method: 'DELETE' });
                         if (!response.ok) throw new Error('Falha ao eliminar.');
                         closeModal(deleteModal);
-                     } catch (error) {
-                         showToast(`Erro ao eliminar: ${error.message}`, true);
-                     }
+                    } catch (error) {
+                        showToast(`Erro ao eliminar: ${error.message}`, true);
+                    }
                 });
             }
 
@@ -500,16 +709,16 @@
             }
 
             tabs.forEach(tab => {
-                tab.addEventListener('click', () => {
+                tab.addEventListener('click', (e) => {
                     tabs.forEach(t => t.classList.remove('tab-active'));
                     contents.forEach(c => c.classList.remove('active'));
-                    tab.classList.add('tab-active');
-                    document.getElementById(tab.dataset.tab).classList.add('active');
+                    e.currentTarget.classList.add('tab-active');
+                    document.getElementById(e.currentTarget.dataset.tab).classList.add('active');
                     renderCurrentTab();
                 });
             });
 
-            document.getElementById('escolas').classList.add('active');
+            document.getElementById('lucro').classList.add('active');
             fetchStudents();
         });
     </script>

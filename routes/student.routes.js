@@ -17,39 +17,53 @@ router.get('/', async (req, res) => {
 router.post('/search', async (req, res) => {
     try {
         const { fullName, biNumber } = req.body;
-        if (!fullName || !biNumber) {
-            return res.status(400).json({ message: 'Vui lòng cung cấp Tên và số B.I.' });
+
+        if (!fullName && !biNumber) {
+            return res.status(400).json({ message: 'Forneça o Nome ou o Nº de B.I para pesquisar.' });
         }
-        const student = await Student.findOne({ 
-            fullName: { $regex: `^${fullName}`, $options: 'i' },
-            biNumber: biNumber 
-        });
+
+        let query = {};
+        if (fullName) {
+            query.fullName = { $regex: `^${fullName}`, $options: 'i' };
+        }
+        if (biNumber) {
+            query.biNumber = biNumber;
+        }
+
+        const finalQuery = biNumber ? { biNumber: biNumber } : query;
+        const student = await Student.findOne(finalQuery);
 
         if (student) {
             res.status(200).json(student);
         } else {
-            res.status(404).json({ message: 'Học sinh không được tìm thấy.' });
+            res.status(404).json({ message: 'Não foi encontrado nenhum registo no sistema, por favor entre em contacto com o administrador.' });
         }
     } catch (error) {
-        res.status(500).json({ message: 'Lỗi server khi tìm kiếm học sinh.' });
+        res.status(500).json({ message: 'Erro de servidor ao pesquisar paciente.' });
     }
 });
 
-// --- TẠO MỘT HỌC SINH MỚI ---
+// --- TẠO MỘT HỌC SINH MỚI (NÂNG CẤP LOGIC NGÂN SÁCH) ---
 router.post('/', async (req, res) => {
     try {
         const { fullName, biNumber, phone, school, balance } = req.body;
         const io = req.io;
 
+        // BƯỚC KIỂM TRA QUAN TRỌNG NHẤT
+        const studentCount = await Student.countDocuments();
+        if (studentCount >= 390) {
+            return res.status(403).json({ message: 'O limite de 390 alunos foi atingido. Não é possível adicionar novos registos.' });
+        }
+
         const existingStudent = await Student.findOne({ biNumber });
         if (existingStudent) {
-            return res.status(400).json({ message: 'Số B.I này đã tồn tại trong hệ thống.' });
+            return res.status(400).json({ message: 'Este Nº de B.I já existe no sistema.' });
         }
 
         const newStudent = new Student({ fullName, biNumber, phone, school, balance });
         await newStudent.save();
 
-        if(io) io.emit('dataUpdated', { message: 'Một học sinh mới đã được thêm.' });
+        if(io) io.emit('dataUpdated', { message: 'Um novo aluno foi adicionado.' });
         res.status(201).json(newStudent);
     } catch (error) {
         res.status(500).json({ message: 'Lỗi server khi tạo học sinh mới.', error: error.message });
@@ -65,10 +79,10 @@ router.put('/:studentId', async (req, res) => {
 
         const updatedStudent = await Student.findByIdAndUpdate(studentId, updateData, { new: true });
         if (!updatedStudent) {
-            return res.status(404).json({ message: 'Không tìm thấy học sinh để cập nhật.' });
+            return res.status(404).json({ message: 'Aluno não encontrado para atualizar.' });
         }
 
-        if(io) io.emit('dataUpdated', { message: `Thông tin của ${updatedStudent.fullName} đã được cập nhật.` });
+        if(io) io.emit('dataUpdated', { message: `As informações de ${updatedStudent.fullName} foram atualizadas.` });
         res.status(200).json(updatedStudent);
     } catch (error) {
         res.status(500).json({ message: 'Lỗi server khi cập nhật thông tin.', error: error.message });
@@ -84,11 +98,11 @@ router.delete('/:studentId', async (req, res) => {
         await Transaction.deleteMany({ student: studentId });
         const deletedStudent = await Student.findByIdAndDelete(studentId);
         if (!deletedStudent) {
-            return res.status(404).json({ message: 'Không tìm thấy học sinh để xóa.' });
+            return res.status(404).json({ message: 'Aluno não encontrado para eliminar.' });
         }
 
-        if(io) io.emit('dataUpdated', { message: `Hồ sơ của ${deletedStudent.fullName} đã được xóa.` });
-        res.status(200).json({ message: 'Học sinh và các giao dịch liên quan đã được xóa thành công.' });
+        if(io) io.emit('dataUpdated', { message: `O registo de ${deletedStudent.fullName} foi eliminado.` });
+        res.status(200).json({ message: 'Aluno e transações associadas foram eliminados com sucesso.' });
     } catch (error) {
         res.status(500).json({ message: 'Lỗi server khi xóa học sinh.', error: error.message });
     }
